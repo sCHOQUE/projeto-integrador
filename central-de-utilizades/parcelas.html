@@ -33,39 +33,40 @@
                     Descubra o valor de cada parcela de uma compra sem cobrança de juros.
                 </p>
 
-                <form class="formulario-esboco">
+                <form id="form-parcelas" class="formulario" novalidate>
                     <fieldset>
                         <legend>Dados da compra</legend>
 
                         <div class="campo">
                             <label for="valor-compra">Valor total da compra (R$):</label>
-                            <input type="number" id="valor-compra" name="valorCompra" placeholder="Ex.: 1200,00" min="0" disabled>
+                            <input type="number" id="valor-compra" name="valorCompra" placeholder="Ex.: 1200.00" min="0" step="any" required>
                         </div>
 
                         <div class="campo">
                             <label for="quantidade-parcelas">Quantidade de parcelas:</label>
-                            <input type="number" id="quantidade-parcelas" name="quantidadeParcelas" placeholder="Ex.: 6" min="1" disabled>
+                            <input type="number" id="quantidade-parcelas" name="quantidadeParcelas" placeholder="Ex.: 6" min="1" step="1" required>
                         </div>
                     </fieldset>
 
-                    <button type="button" class="botao" onclick="executarCalculadoraParcelas()">
-                        Calcular parcelas
-                    </button>
+                    <div class="acoes-formulario">
+                        <button type="submit" class="botao">Calcular parcelas</button>
+                        <button type="reset" class="botao botao-secundario">Limpar</button>
+                    </div>
                 </form>
 
-                <div class="resultado">
+                <div id="caixa-resultado-parcelas" class="resultado">
                     <h3>Resultado</h3>
-                    <p id="resultado-parcelas">Aguardando execução da ferramenta.</p>
+                    <p id="resultado-parcelas">Preencha os campos acima e clique em "Calcular parcelas".</p>
                 </div>
 
-                <a href="index.html" class="link-voltar">Voltar para a Central de Utilidades</a>
+                <a href="index.html" class="link-voltar">&larr; Voltar para a Central de Utilidades</a>
             </article>
         </section>
     </main>
 
     <footer class="footer">
         <div class="conteudo">
-            <p>&copy; 2026 Central de Utilidades &mdash; Projeto Incremental</p>
+            <p>&copy; 2026 Central de Utilidades &mdash; Projeto Integrador</p>
         </div>
     </footer>
 </body>

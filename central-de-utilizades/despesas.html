@@ -30,42 +30,60 @@
             <article class="cartao">
                 <h2>Divisor de Despesas</h2>
                 <p class="descricao">
-                    Informe várias despesas até digitar zero e divida o total acumulado igualmente entre os participantes.
+                    Cadastre despesas com descrição e valor, remova itens quando necessário e acompanhe o valor atualizado por participante.
                 </p>
 
-                <form class="formulario-esboco">
+                <form id="form-despesas" class="formulario" novalidate>
                     <fieldset>
-                        <legend>Dados da divisão</legend>
+                        <legend>Nova despesa</legend>
+
+                        <div class="campo">
+                            <label for="descricao-despesa">Descrição da despesa:</label>
+                            <input type="text" id="descricao-despesa" name="descricaoDespesa" placeholder="Ex.: Mercado, Pizza, Combustível" required>
+                        </div>
 
                         <div class="campo">
                             <label for="valor-despesa">Valor da despesa (R$):</label>
-                            <input type="number" id="valor-despesa" name="valorDespesa" placeholder="Informe vários valores (0 encerra)" min="0" disabled>
-                        </div>
-
-                        <div class="campo">
-                            <label for="quantidade-pessoas">Quantidade de pessoas:</label>
-                            <input type="number" id="quantidade-pessoas" name="quantidadePessoas" placeholder="Ex.: 4" min="1" disabled>
+                            <input type="number" id="valor-despesa" name="valorDespesa" placeholder="Ex.: 120.50" min="0" step="any" required>
                         </div>
                     </fieldset>
 
-                    <button type="button" class="botao" onclick="executarDivisorDespesas()">
-                        Dividir despesas
-                    </button>
+                    <div class="acoes-formulario">
+                        <button type="submit" class="botao">Adicionar despesa</button>
+                        <button type="button" id="btn-limpar-despesas" class="botao botao-secundario">Limpar lista</button>
+                    </div>
                 </form>
 
-                <div class="resultado">
-                    <h3>Resultado</h3>
-                    <p id="resultado-despesas">Aguardando execução da ferramenta.</p>
+                <p id="mensagem-despesas" class="mensagem-status" hidden></p>
+
+                <section class="bloco-participantes">
+                    <div class="campo">
+                        <label for="quantidade-pessoas">Quantidade de pessoas na divisão:</label>
+                        <input type="number" id="quantidade-pessoas" name="quantidadePessoas" value="2" min="1" step="1">
+                    </div>
+                </section>
+
+                <section class="bloco-lista">
+                    <h3>Despesas cadastradas</h3>
+                    <p id="lista-despesas-vazia" class="lista-vazia">Nenhuma despesa cadastrada até o momento.</p>
+                    <ul id="lista-despesas" class="lista-despesas"></ul>
+                </section>
+
+                <div id="caixa-resultado-despesas" class="resultado">
+                    <h3>Resumo da divisão</h3>
+                    <p id="resultado-despesas">Total das despesas: R$ 0,00
+Quantidade de pessoas: 2
+Valor por pessoa: R$ 0,00</p>
                 </div>
 
-                <a href="index.html" class="link-voltar">Voltar para a Central de Utilidades</a>
+                <a href="index.html" class="link-voltar">&larr; Voltar para a Central de Utilidades</a>
             </article>
         </section>
     </main>
 
     <footer class="footer">
         <div class="conteudo">
-            <p>&copy; 2026 Central de Utilidades &mdash; Projeto Incremental</p>
+            <p>&copy; 2026 Central de Utilidades &mdash; Projeto Integrador</p>
         </div>
     </footer>
 </body>

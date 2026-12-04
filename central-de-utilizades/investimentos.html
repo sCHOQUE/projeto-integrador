@@ -33,49 +33,50 @@
                     Simule a evolução do saldo ao longo dos meses com taxa mensal constante e aportes ao final de cada mês.
                 </p>
 
-                <form class="formulario-esboco">
+                <form id="form-investimentos" class="formulario" novalidate>
                     <fieldset>
                         <legend>Parâmetros da simulação</legend>
 
                         <div class="campo">
                             <label for="valor-inicial">Valor inicial (R$):</label>
-                            <input type="number" id="valor-inicial" name="valorInicial" placeholder="Ex.: 1000,00" min="0" disabled>
+                            <input type="number" id="valor-inicial" name="valorInicial" placeholder="Ex.: 1000.00" min="0" step="any" required>
                         </div>
 
                         <div class="campo">
                             <label for="aporte-mensal">Aporte mensal (R$):</label>
-                            <input type="number" id="aporte-mensal" name="aporteMensal" placeholder="Ex.: 200,00" min="0" disabled>
+                            <input type="number" id="aporte-mensal" name="aporteMensal" placeholder="Ex.: 200.00" min="0" step="any" required>
                         </div>
 
                         <div class="campo">
                             <label for="taxa-mensal">Taxa mensal (%):</label>
-                            <input type="number" id="taxa-mensal" name="taxaMensal" placeholder="Ex.: 0,8" min="0" disabled>
+                            <input type="number" id="taxa-mensal" name="taxaMensal" placeholder="Ex.: 0.8" min="0" step="any" required>
                         </div>
 
                         <div class="campo">
                             <label for="periodo-meses">Período (meses):</label>
-                            <input type="number" id="periodo-meses" name="periodoMeses" placeholder="Ex.: 12" min="1" disabled>
+                            <input type="number" id="periodo-meses" name="periodoMeses" placeholder="Ex.: 12" min="1" step="1" required>
                         </div>
                     </fieldset>
 
-                    <button type="button" class="botao" onclick="executarSimuladorInvestimentos()">
-                        Simular investimento
-                    </button>
+                    <div class="acoes-formulario">
+                        <button type="submit" class="botao">Simular investimento</button>
+                        <button type="reset" class="botao botao-secundario">Limpar</button>
+                    </div>
                 </form>
 
-                <div class="resultado">
+                <div id="caixa-resultado-investimentos" class="resultado">
                     <h3>Resultado</h3>
-                    <p id="resultado-investimentos">Aguardando execução da ferramenta.</p>
+                    <p id="resultado-investimentos">Preencha os campos acima e clique em "Simular investimento".</p>
                 </div>
 
-                <a href="index.html" class="link-voltar">Voltar para a Central de Utilidades</a>
+                <a href="index.html" class="link-voltar">&larr; Voltar para a Central de Utilidades</a>
             </article>
         </section>
     </main>
 
     <footer class="footer">
         <div class="conteudo">
-            <p>&copy; 2026 Central de Utilidades &mdash; Projeto Incremental</p>
+            <p>&copy; 2026 Central de Utilidades &mdash; Projeto Integrador</p>
         </div>
     </footer>
 </body>
